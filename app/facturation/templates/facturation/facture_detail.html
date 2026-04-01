@@ -1,0 +1,46 @@
+{% extends "facturation/base.html" %}
+
+{% block content %}
+<section class="surface fade-in">
+    <div class="surface-body">
+        <div class="d-flex justify-content-between align-items-center flex-wrap detail-header">
+            <div>
+                <p class="subtitle detail-subtitle-tight">Facture</p>
+                <h2 class="title title-no-margin">Facture #{{ facture.id }}</h2>
+            </div>
+            <span class="pager-label">Date : {{ facture.date_creation|date:"d/m/Y H:i" }}</span>
+        </div>
+
+        <h3 class="subtitle detail-articles-title">Detail des articles</h3>
+        <ul class="list-group mb-4 detail-list">
+            {% for ligne in facture.lignes.all %}
+            <li class="list-group-item d-flex justify-content-between align-items-center detail-item">
+                <div>
+                    <span class="badge rounded-pill me-2 detail-qty-badge">{{ ligne.quantite }}x</span>
+                    <strong>{{ ligne.produit.nom }}</strong> 
+                    <span class="ms-2 detail-unit-price">(PU: {{ ligne.produit.prix }} €)</span>
+                </div>
+                <span class="fw-bold">{{ ligne.sous_total }} €</span>
+            </li>
+            {% endfor %}
+        </ul>
+
+        <div class="row detail-summary">
+            <div class="col-6">
+                <p class="mb-0 detail-summary-label">Nombre total d'articles :</p>
+                <p class="h5 mb-0">{{ facture.nombre_total_produits }}</p>
+            </div>
+            <div class="col-6 text-end">
+                <p class="mb-0 detail-summary-label">Total à payer :</p>
+                <p class="h3 mb-0 detail-total">{{ facture.total_a_payer }} €</p>
+            </div>
+        </div>
+
+        <div class="text-center detail-actions">
+            <button type="button" class="btn btn-outline-secondary me-2 print-hide" onclick="window.print()">Imprimer la facture</button>
+            <a href="{% url 'facture_list' %}" class="btn btn-outline-primary me-2">Voir toutes les factures</a>
+            <a href="{% url 'produit_list' %}" class="btn btn-outline-secondary">Retour au catalogue</a>
+        </div>
+    </div>
+</section>
+{% endblock %}

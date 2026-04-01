@@ -1,0 +1,76 @@
+{% extends "facturation/base.html" %}
+
+{% block content %}
+<section class="surface fade-in">
+    <div class="surface-body">
+        <p class="subtitle">Catalogue</p>
+        <h2 class="title">Produits disponibles</h2>
+
+        <form method="get" class="search-form">
+            <input
+                type="text"
+                name="q"
+                class="search-input"
+                placeholder="Rechercher un produit par nom..."
+                value="{{ search_query }}"
+            >
+            <button type="submit" class="btn btn-sm btn-outline-primary">Rechercher</button>
+            {% if search_query %}
+                <a href="{% url 'produit_list' %}" class="btn btn-sm btn-outline-secondary">Effacer</a>
+            {% endif %}
+        </form>
+
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Nom</th>
+                    <th>Prix unitaire</th>
+                    <th>Date de péremption</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for produit in produits %}
+                <tr>
+                    <td><strong>#{{ produit.id }}</strong></td>
+                    <td><strong>{{ produit.nom }}</strong></td>
+                    <td>{{ produit.prix }} €</td>
+                    <td>{{ produit.date_peremption|date:"d/m/Y" }}</td>
+                    <td>
+                        <div class="actions">
+                            <a href="{% url 'produit_update' produit.id %}" class="btn btn-sm btn-outline-warning">Modifier</a>
+                            <a href="{% url 'produit_delete' produit.id %}" class="btn btn-sm btn-outline-danger">Supprimer</a>
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="5" class="text-center">
+                        {% if search_query %}
+                            Aucun produit ne correspond a "{{ search_query }}".
+                        {% else %}
+                            Aucun produit en base de données.
+                        {% endif %}
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+
+        <div class="pager">
+            {% if page_obj.has_previous %}
+                <a href="?page={{ page_obj.previous_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}" class="btn btn-sm btn-secondary me-2">← Précédent</a>
+            {% endif %}
+            
+            <span class="pager-label">
+                Page {{ page_obj.number }} sur {{ page_obj.paginator.num_pages }}
+            </span>
+            
+            {% if page_obj.has_next %}
+                <a href="?page={{ page_obj.next_page_number }}{% if search_query %}&q={{ search_query|urlencode }}{% endif %}" class="btn btn-sm btn-secondary ms-2">Suivant →</a>
+            {% endif %}
+        </div>
+    </div>
+</section>
+{% endblock %}

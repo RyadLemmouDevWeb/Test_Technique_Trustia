@@ -1,0 +1,21 @@
+{% extends "facturation/base.html" %}
+
+{% block content %}
+<section class="surface surface-narrow fade-in">
+    <div class="surface-body">
+        <p class="subtitle">Produit</p>
+        <h2 class="title">{% if object %}Modifier le produit{% else %}Ajouter un produit{% endif %}</h2>
+
+        <form method="post">
+            {% csrf_token %}
+
+            {{ form.as_p }}
+
+            <div class="mt-4 text-end">
+                <a href="{% url 'produit_list' %}" class="btn btn-light me-2">Annuler</a>
+                <button type="submit" class="btn btn-primary">Sauvegarder</button>
+            </div>
+        </form>
+    </div>
+</section>
+{% endblock %}

@@ -9,6 +9,7 @@ dictionnaire_phrases = {
         {"texte": "Cette phrase ne doit pas s afficher", "afficher": False}
     ],
     "bloc_3": [
+        {"texte": "Cette phrase ne doit pas s afficher", "afficher": True},
         {"texte": "Un bon code doit rester simple et clair", "afficher": False},
         {"texte": "La simplicité améliore la qualité du code", "afficher": True},
         {"texte": "Refactoriser améliore la compréhension", "afficher": True}

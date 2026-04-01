@@ -1,0 +1,17 @@
+{% extends "facturation/base.html" %}
+
+{% block content %}
+<section class="surface surface-narrow surface-danger fade-in">
+    <div class="surface-body">
+        <p class="subtitle">Suppression</p>
+        <h2 class="title title-danger">Confirmer la suppression</h2>
+        <p>Tu es sur le point de supprimer <strong>{{ object.nom }}</strong>. Cette action est irreversible.</p>
+
+        <form method="post" class="mt-4 text-end">
+            {% csrf_token %}
+            <a href="{% url 'produit_list' %}" class="btn btn-light me-2">Annuler</a>
+            <button type="submit" class="btn btn-danger">Oui, supprimer</button>
+        </form>
+    </div>
+</section>
+{% endblock %}

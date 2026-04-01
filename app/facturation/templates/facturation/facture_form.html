@@ -1,0 +1,92 @@
+{% extends "facturation/base.html" %}
+
+{% block content %}
+<section class="surface fade-in">
+    <div class="surface-body">
+        <p class="subtitle">Facturation</p>
+        <h2 class="title">Créer une nouvelle facture</h2>
+
+        <form method="post">
+            {% csrf_token %}
+            
+            {{ lignes.management_form }}
+
+            <p class="form-warning">Les produits perimes ne peuvent pas etre ajoutes a une facture.</p>
+            
+            <h4 class="subtitle form-subtitle-spaced">Selection des lignes</h4>
+            <div id="lignes-container">
+                {% for form in lignes %}
+                    <div class="ligne-form">
+                        {% for hidden in form.hidden_fields %}
+                            {{ hidden }}
+                        {% endfor %}
+                        <div class="ligne-grid">
+                            <div>
+                                <label for="{{ form.produit.id_for_label }}">Produit</label>
+                                {{ form.produit }}
+                                {{ form.produit.errors }}
+                            </div>
+                            <div>
+                                <label for="{{ form.quantite.id_for_label }}">Quantite</label>
+                                {{ form.quantite }}
+                                {{ form.quantite.errors }}
+                            </div>
+                        </div>
+                        {{ form.non_field_errors }}
+                    </div>
+                {% endfor %}
+            </div>
+
+            <template id="ligne-empty-form-template">
+                <div class="ligne-form">
+                    {% for hidden in lignes.empty_form.hidden_fields %}
+                        {{ hidden }}
+                    {% endfor %}
+                    <div class="ligne-grid">
+                        <div>
+                            <label for="{{ lignes.empty_form.produit.id_for_label }}">Produit</label>
+                            {{ lignes.empty_form.produit }}
+                            {{ lignes.empty_form.produit.errors }}
+                        </div>
+                        <div>
+                            <label for="{{ lignes.empty_form.quantite.id_for_label }}">Quantite</label>
+                            {{ lignes.empty_form.quantite }}
+                            {{ lignes.empty_form.quantite.errors }}
+                        </div>
+                    </div>
+                    {{ lignes.empty_form.non_field_errors }}
+                </div>
+            </template>
+
+            <button type="button" id="add-ligne" class="btn btn-outline-success btn-sm">
+                + Ajouter un produit
+            </button>
+            
+            <div class="text-end mt-4">
+                <a href="{% url 'produit_list' %}" class="btn btn-light me-2">Annuler</a>
+                <button type="submit" class="btn btn-success">Valider et generer la facture</button>
+            </div>
+        </form>
+    </div>
+</section>
+
+<script>
+    (function () {
+        var addButton = document.getElementById('add-ligne');
+        var container = document.getElementById('lignes-container');
+        var template = document.getElementById('ligne-empty-form-template');
+        var totalFormsInput = document.getElementById('id_lignes-TOTAL_FORMS');
+
+        if (!addButton || !container || !template || !totalFormsInput) {
+            return;
+        }
+
+        addButton.addEventListener('click', function () {
+            var formIndex = parseInt(totalFormsInput.value, 10);
+            var html = template.innerHTML.replace(/__prefix__/g, formIndex);
+            container.insertAdjacentHTML('beforeend', html);
+            totalFormsInput.value = formIndex + 1;
+        });
+    })();
+</script>
+{% endblock %}
